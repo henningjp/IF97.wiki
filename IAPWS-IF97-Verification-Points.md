@@ -1,5 +1,129 @@
-### Region 4 - Saturation Curve Verification Values
+# IF97 Verification Tables
 
+Tables below are printed for verification.  Unless otherwise noted, tables are reproduced from
+the<br>"Revised Release on the IAPWS Industrial Formulation 1997", IAPWS R7-97(2012).
+
+
+### Forward Function Verification Tables 5, 15, 33, and 42 (Regions 1, 2, 3, 5 - 3 pts. each)
+***
+
+
+|  T  |    p    |      v       |       h      |        u     |      s       |      cp      |      w       |
+|:---:|:-------:|:------------:|:------------:|:------------:|:------------:|:------------:|:------------:|
+| [K] |  [MPa]  |   [m³/kg]   |    [kJ/kg]   |    [kJ/kg]   |   [kJ/kg-K]  |   [kJ/kg-K]  |    [m/s]     |
+| 300 |        3|1.00215168e-03|1.15331273e+02|1.12324818e+02|3.92294792e-01|4.17301218e+00|1.50773921e+03|
+| 300 |       80|9.71180894e-04|1.84142828e+02|1.06448356e+02|3.68563852e-01|4.01008987e+00|1.63469054e+03|
+| 500 |        3|1.20241800e-03|9.75542239e+02|9.71934985e+02|2.58041912e+00|4.65580682e+00|1.24071337e+03|
+| 300 |   0.0035|3.94913866e+01|2.54991145e+03|2.41169160e+03|8.52238967e+00|1.91300162e+00|4.27920172e+02|
+| 700 |   0.0035|9.23015898e+01|3.33568375e+03|3.01262819e+03|1.01749996e+01|2.08141274e+00|6.44289068e+02|
+| 700 |       30|5.42946619e-03|2.63149474e+03|2.46861076e+03|5.17540298e+00|1.03505092e+01|4.80386523e+02|
+| 650 |  25.5837|         0.002|1.86343019e+03|1.81226279e+03|4.05427273e+00|1.38935718e+01|5.02005553e+02|
+| 650 | 22.29306|         0.005|2.37512400e+03|2.26365868e+03|4.85438790e+00|4.46579373e+01|3.83444592e+02|
+| 750 | 78.30956|         0.002|2.25868845e+03|2.10206932e+03|4.46971906e+00|6.34165360e+00|7.60696041e+02|
+| 1500|      0.5|1.38455090e+00|5.21976855e+03|4.52749310e+03|9.65408875e+00|2.61609445e+00|9.17068690e+02|
+| 1500|       30|2.30761299e-02|5.16723514e+03|4.47495124e+03|7.72970133e+00|2.72724317e+00|9.28548002e+02|
+| 2000|       30|3.11385219e-02|6.57122604e+03|5.63707038e+03|8.53640523e+00|2.88569882e+00|1.06736948e+03|
+
+
+#### ___________________________________________________________ RELATIVE ERROR ___________________________________________________________
+
+|  T  |    p    |      v       |       h      |        u     |      s       |      cp      |      w       |
+|:---:|:-------:|:------------:|:------------:|:------------:|:------------:|:------------:|:------------:|
+| [K] |  [MPa]  | [ relative error ] | [ relative error ] | [ relative error ] | [ relative error ] | [ relative error ] | [ relative error ] |
+| 300 |        3|  3.1263e-10  |  1.8589e-10  |  1.5688e-10  |  1.0263e-09  |  9.7478e-10  |  2.1951e-10|
+| 300 |       80|  2.2272e-11  |  1.4431e-09  |  1.9965e-09  |  1.0812e-09  |  8.8195e-11  |  1.9035e-09|
+| 500 |        3|  2.8096e-09  |  9.9663e-11  |  8.9605e-11  |  2.0078e-11  |  4.5346e-10  |  2.5000e-09|
+| 300 |   0.0035|  9.5623e-10  |  3.2943e-10  |  9.9190e-10  |  3.1261e-10  |  5.1408e-10  |  6.1485e-10|
+| 700 |   0.0035|  1.8873e-10  |  1.1186e-09  |  2.0904e-10  |  2.1036e-09  |  1.7788e-09  |  6.7277e-10|
+| 700 |       30|  8.5049e-10  |  1.8411e-09  |  4.0254e-10  |  4.4423e-10  |  7.9528e-10  |  3.5333e-10|
+| 650 |  25.5837|  5.9835e-10  |  9.5784e-11  |  1.9062e-09  |  9.6775e-10  |  6.3495e-09  |  1.7489e-09|
+| 650 | 22.29306|  1.6306e-08  |  5.8939e-09  |  1.6263e-09  |  3.1159e-09  |  6.8982e-08  |  6.0169e-09|
+| 750 | 78.30956|  1.3706e-10  |  1.9751e-09  |  1.0858e-09  |  8.1286e-10  |  9.1506e-10  |  3.2359e-10|
+|1500 |      0.5|  8.8005e-10  |  2.3149e-10  |  4.0145e-10  |  3.4317e-10  |  1.5075e-09  |  3.2919e-10|
+|1500 |       30|  2.0477e-09  |  1.7324e-11  |  3.7361e-10  |  4.9384e-10  |  8.3254e-10  |  2.2699e-10|
+|2000 |       30|  9.6709e-10  |  2.1024e-10  |  4.4738e-10  |  1.3332e-10  |  4.2249e-10  |  1.1454e-09|
+> [!NOTE]
+> Relative errors above should be on the order of 1E-8 or lower.<br>The RMS all relative errors (72) is 8.514e-09
+
+> [!NOTE]
+>The values of v in region 3 in the above table (rows 6-8) are evaluated first using the supplemental backward equations for v(T,p) from IAPWS SR5-05(2016).  These values are then used as the initial values to iterate on the p(T,v) equation from IAPWS R7-97(2012).  IAPWS explains that the values        from v(T,p) could be used directly, but that they may be up to 1E-6 in error.  By iterating on p(T,v) using the v(T,p) values as initial estimates, the relative error is reduced to the order of 1E-8 and computation time is greatly reduced.
+
+#### Region 3 Verification Tables 5, 13 from IAPWS SR5-05(2016) - (Region 3 direct formulation for v(T,p))
+***
+|  T  |    p    |      v       |    error*    |
+|:---:|:-------:|:------------:|:------------:|
+| [K] | [ MPa ] |  [ m³/kg ]   |  [ -rel.- ]  |
+|670  |  80     |1.50382884e-03|    1.6767e-06|
+|710  |  50     |2.20473856e-03|    4.5235e-06|
+|750  |  80     |1.97369363e-03|    3.5107e-07|
+|630  |  20     |1.76169156e-03|    2.7517e-06|
+|650  |  30     |1.81956936e-03|    4.8036e-06|
+|656  |  26     |2.24558013e-03|    3.3797e-06|
+|670  |  30     |2.50689561e-03|    8.3575e-07|
+|661  |  26     |2.97023430e-03|    2.8068e-06|
+|675  |  30     |3.00464378e-03|    5.5556e-06|
+|671  |  26     |5.01903333e-03|    7.8208e-07|
+|690  |  30     |4.65645893e-03|    2.4083e-06|
+|649  |  23.6   |2.16319583e-03|    1.1800e-06|
+|650  |  24     |2.16604799e-03|    1.7690e-06|
+|652  |  23.6   |2.65109229e-03|    4.1045e-06|
+|654  |  24     |2.96779551e-03|    2.3003e-06|
+|653  |  23.6   |3.27392646e-03|    2.9467e-06|
+|655  |  24     |3.55033843e-03|    2.4136e-06|
+|655  |  23.5   |4.54499387e-03|    1.6002e-06|
+|660  |  24     |5.10028320e-03|    3.0384e-06|
+|660  |  23     |6.10953778e-03|    1.9288e-06|
+|670  |  24     |6.42733198e-03|    9.8553e-07|
+|646  |  22.6   |2.11786544e-03|    2.1646e-06|
+|646  |  23     |2.06237253e-03|    1.0413e-06|
+|648.6|  22.6   |2.53305902e-03|    1.8774e-06|
+|649.3|  22.8   |2.57297103e-03|    2.9184e-07|
+|649  |  22.6   |2.92343611e-03|    1.1630e-06|
+|649.7|  22.8   |2.91330884e-03|    9.1270e-07|
+|649.1|  22.6   |3.13121119e-03|    7.0122e-07|
+|649.9|  22.8   |3.22116335e-03|    9.5350e-07|
+|649.4|  22.6   |3.71558408e-03|    3.2581e-06|
+|650.2|  22.8   |3.66476716e-03|    3.3745e-06|
+|640  |  21.1   |1.97099683e-03|    1.2374e-06|
+|643  |  21.8   |2.04391649e-03|    1.3082e-06|
+|644  |  21.1   |5.25100574e-03|    7.9556e-07|
+|648  |  21.8   |5.25684493e-03|    3.5937e-08|
+|635  |  19.1   |1.93282776e-03|    6.8398e-07|
+|638  |  20     |1.98539065e-03|    1.7237e-06|
+|626  |  17     |8.48333686e-03|    8.8241e-06|
+|640  |  20     |6.22750753e-03|    3.3036e-06|
+|644.6|  21.5   |2.26690985e-03|    6.4222e-04|
+|646.1|  22     |2.29627896e-03|    3.1177e-05|
+|648.6|  22.5   |2.83221289e-03|    5.6621e-05|
+|647.9|  22.3   |2.81156973e-03|    5.1689e-05|
+|647.5|  22.15  |3.69403449e-03|    5.9776e-07|
+|648.1|  22.3   |3.62139136e-03|    2.3051e-04|
+|648  |  22.11  |4.52465980e-03|    7.5371e-04|
+|649  |  22.3   |4.55814914e-03|    2.7285e-04|
+|646.84| 22     |2.68226364e-03|    5.9633e-03|
+|647.05| 22.064 |2.67687478e-03|    1.5006e-02|
+|646.89| 22     |3.77879512e-03|    5.2486e-03|
+|647.15| 22.064 |3.73521982e-03|    8.9898e-03|
+
+> [!NOTE]
+> Error values above should be on the order of 1E-6 or lower, except the last dozen, which are very near
+        the critical point and can be as high as 1.5E-2.  However, since the calculated values are actually
+        using the IF97 iterative solution in region 3, the error is actually the distance from these initial guess
+        values to the more accurate iterative solution, not the actual error in the formulation.  See NOTE 3 below.
+        To see the actual error in this explicit equation, undefine the REGION3_ITERATE flag at the top of this
+        file to turn off the iterative solution and provide just the explicit results from v(p,T).  Doing so will
+        increase the error in the previous verification table to the order of 1E-6 for points in region 3, but
+        drop the relative error in this table to on the order of 1E-10.
+
+> [!NOTE]
+> IAPWS-IF97 is covered by a basic equation for the Helmholtz free energy, f(v,T).  In some steam
+        power cycles, thermodynamic properties as a function of (p,T) are required in region 3.  This
+        requires iteration of the Helmhotz equation to find v from p and T.  To avoid this iterative
+        solution, IAPWS has provided a supplementary release with explicit equations for v as a function
+        of T and P in region 3, dramatically speeding up these calculations.
+
+### Region 4 - Saturation Curve Verification Values
+***
 |               Table 35                |            Table 36                   |
 | :-----------------------------------: | :-----------------------------------: |
 |________ Saturation Pressures _________|______ Saturation Temperatures ________|
