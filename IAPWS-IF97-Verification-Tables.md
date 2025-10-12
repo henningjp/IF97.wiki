@@ -217,9 +217,7 @@ These functions for viscosity, thermal conductivity, and surface tension are not
 
 ### Water Viscosity Verification
 ***
-Pressure and Temperature points based on the tabulated computer program verification values from [IAPWS R12-08](https://iapws.org/documents/release/viscosity), page 8, Table 4. Per guidance from IAPWS, the critical enhancement, mu2, is set to 1, resulting in slightly greater error in the lower portion of this table, very near
-the critical point.  This function is temperature and density based.  The density is determined from the IF97 formulation for the function
-visc_Tp(T,p).  However, the direct density function, visc_TRho(T,rho) is used for the verification table below.
+Pressure and Temperature points based on the tabulated computer program verification values from [IAPWS R12-08](https://iapws.org/documents/release/viscosity), page 8, Table 4. Per guidance from IAPWS, the critical enhancement, mu2, is set to 1, resulting in slightly greater error in the lower portion of this table, very near the critical point.  This function is temperature and density based.  The density is determined from the IF97 formulation for the function visc_Tp(T,p).  However, the direct density function, visc_TRho(T,rho) is used for the verification table below.
 
 |     T   |     rho   |   Viscocity      |    error   |
 |:-------:|:---------:|:----------------:|:----------:|
