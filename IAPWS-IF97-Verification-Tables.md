@@ -6,7 +6,8 @@ The baseline tables below are printed for verification purposes.  Developers sho
 
 # Forward Functions
 
-### Forward Function Verification Tables 5, 15, 33, and 42 (Regions 1, 2, 3, 5 - 3 pts. each)
+### Forward Function Verification Tables 5, 15, 33, and 42
+(Regions 1, 2, 3, 5 - 3 pts. each)
 ***
 
 
@@ -51,7 +52,8 @@ ________________________________________________ RELATIVE ERROR ________________
 
 [<**Top**>](#baseline-verification)
 
-### Region 3 Verification Tables 5, 13 from IAPWS SR5-05(2016) - (Region 3 direct formulation for v(T,p))
+### Region 3 Verification Tables 5, 13 from IAPWS SR5-05(2016)
+(Region 3 direct formulation for v(T,p))
 ***
 |  T  |    p    |      v       |    error*    |
 |:---:|:-------:|:------------:|:------------:|
