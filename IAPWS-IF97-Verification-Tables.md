@@ -26,7 +26,7 @@ The baseline tables below are printed for verification purposes.  Developers sho
 | 2000|       30|3.11385219e-02|6.57122604e+03|5.63707038e+03|8.53640523e+00|2.88569882e+00|1.06736948e+03|
 
 
-#### ___________________________________________________________ RELATIVE ERROR ___________________________________________________________
+________________________________________________ RELATIVE ERROR ___________________________________________
 
 |  T  |    p    |      v       |       h      |        u     |      s       |      cp      |      w       |
 |:---:|:-------:|:------------:|:------------:|:------------:|:------------:|:------------:|:------------:|
@@ -49,7 +49,7 @@ The baseline tables below are printed for verification purposes.  Developers sho
 > [!NOTE]
 >The values of v in region 3 in the above table (rows 6-8) are evaluated first using the supplemental backward equations for v(T,p) from IAPWS SR5-05(2016).  These values are then used as the initial values to iterate on the p(T,v) equation from IAPWS R7-97(2012).  IAPWS explains that the values        from v(T,p) could be used directly, but that they may be up to 1E-6 in error.  By iterating on p(T,v) using the v(T,p) values as initial estimates, the relative error is reduced to the order of 1E-8 and computation time is greatly reduced.
 
-#### Region 3 Verification Tables 5, 13 from IAPWS SR5-05(2016) - (Region 3 direct formulation for v(T,p))
+### Region 3 Verification Tables 5, 13 from IAPWS SR5-05(2016) - (Region 3 direct formulation for v(T,p))
 ***
 |  T  |    p    |      v       |    error*    |
 |:---:|:-------:|:------------:|:------------:|
