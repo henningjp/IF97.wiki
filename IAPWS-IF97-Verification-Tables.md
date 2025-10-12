@@ -1,8 +1,9 @@
-# IF97 Verification Tables
+The baseline tables below are printed for verification purposes.  Developers should compare the output from the top-level IF97.cpp program in this repository to these baseline results for any regressions.  Unless otherwise noted, tables are reproduced from the "Revised Release on the IAPWS Industrial Formulation 1997" [IAPWS R7-97(2012)](https://iapws.org/documents/release/IF97-Rev).  The tables below are broken up into three sections,
+ - [**Forward Functions**](#forward-functions)
+ - [**Reverse Functions**](#reverse-functions)
+ - [**Transport Functions**](#transport-functions)
 
-Tables below are printed for verification.  Unless otherwise noted, tables are reproduced from
-the<br>"Revised Release on the IAPWS Industrial Formulation 1997", IAPWS R7-97(2012).
-
+# Forward Functions
 
 ### Forward Function Verification Tables 5, 15, 33, and 42 (Regions 1, 2, 3, 5 - 3 pts. each)
 ***
@@ -138,3 +139,14 @@ the<br>"Revised Release on the IAPWS Industrial Formulation 1997", IAPWS R7-97(2
 | ----------------------------------- |
 | Timing (100k Tsat calls): 0.7607 ms |
 | Timing (100k psat calls): 0.4523 ms |
+
+# Reverse Functions
+These reverse functions take inputs of pressure and enthalpy **_(p, h)_**, pressure and entropy **_(p, s)_**, or enthalpy and entropy **_(h, s)_** to define the state point.  These functions are commonly used in evaluating constant enthalpy or entropy steps in energy cycles (e.g. through expansions, compressors, turbines, etc.).
+
+
+
+
+# Transport Functions
+These functions for viscosity, thermal conductivity, and surface tension are not part of the IAPWS IF97 Release and its supplement documents but are part of the **_General and Scientific Use_** releases.  They are simple algebraic implementations with specific instructions for **_Industrial Use_** using the IAPWS IF97 Release equations for their basic input properties at each state point with minimum error.
+
+
