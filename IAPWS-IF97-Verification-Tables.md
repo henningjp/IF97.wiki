@@ -143,6 +143,73 @@ ________________________________________________ RELATIVE ERROR ________________
 # Reverse Functions
 These reverse functions take inputs of pressure and enthalpy **_(p, h)_**, pressure and entropy **_(p, s)_**, or enthalpy and entropy **_(h, s)_** to define the state point.  These functions are commonly used in evaluating constant enthalpy or entropy steps in energy cycles (e.g. through expansions, compressors, turbines, etc.).
 
+### Reverse Functions T(p,h) and T(p,s)
+***
+The verification table below contain contains the published T(p,h) and T(p,s) values for verification of computer programs from Table 7 (p. 11) and Table 24 (p. 25) of [IAPWS R7-97(2012)](https://iapws.org/documents/release/IF97-Rev), as well as Table 5 (p. 8) of Reference [IAPWS SR3-03(2014)](https://iapws.org/documents/release/Supp-Tv-ph-ps-3-2014).
+
+|Region|  p/MPa | h/(kJ/kg) |        T/K    |  rel. err. | : | p/MPa | s/(kJ/kg/K) |       T/K    | rel. err. |
+|:----:|:------:|:---------:|:-------------:|:----------:|:-:|:-----:|:-----------:|:------------:|:---------:|
+|   1  |      3 |     500   | 3.91798509e+02|  6.064e-10 |   |    3  |    0.5      |3.07842258e+02|  1.166e-09|
+|   1  |     80 |     500   | 3.78108626e+02|  3.190e-10 |   |   80  |    0.5      |3.09979785e+02|  5.853e-10|
+|   1  |     80 |    1500   | 6.11041229e+02|  6.590e-10 |   |   80  |      3      |5.65899909e+02|  4.268e-10|
+|  2a  |  0.001 |    3000   | 5.34433241e+02|  7.143e-10 |   |  0.1  |    7.5      |3.99517097e+02|  8.625e-10|
+|  2a  |      3 |    3000   | 5.75373370e+02|  4.145e-10 |   |  0.1  |      8      |5.14127081e+02|  8.677e-10|
+|  2a  |      3 |    4000   | 1.01077577e+03|  4.293e-09 |   |  2.5  |      8      |1.03984917e+03|  3.111e-09|
+|  2b  |      5 |    3500   | 8.01299102e+02|  1.795e-10 |   |    8  |      6      |6.00484040e+02|  3.113e-10|
+|  2b  |      5 |    4000   | 1.01531583e+03|  4.603e-09 |   |    8  |    7.5      |1.06495556e+03|  4.025e-09|
+|  2b  |     25 |    3500   | 8.75279054e+02|  3.182e-10 |   |   90  |      6      |1.03801126e+03|  7.771e-10|
+|  2c  |     40 |    2700   | 7.43056411e+02|  5.099e-11 |   |   20  |    5.8      |6.97992849e+02|  6.646e-10|
+|  2c  |     60 |    2700   | 7.91137067e+02|  5.912e-10 |   |   80  |    5.2      |8.54011484e+02|  4.698e-11|
+|  2c  |     60 |    3200   | 8.82756860e+02|  3.973e-10 |   |   80  |    5.8      |9.49017998e+02|  4.526e-10|
+|  3a  |     20 |    1700   | 6.29308389e+02|  6.454e-11 |   |   20  |    3.8      |6.28295987e+02|  4.859e-11|
+|  3a  |     50 |    2000   | 6.90571834e+02|  1.838e-11 |   |   50  |    3.6      |6.29715873e+02|  4.475e-11|
+|  3a  |    100 |    2100   | 7.33616301e+02|  6.215e-11 |   |  100  |      4      |7.05688024e+02|  5.885e-11|
+|  3b  |     20 |    2500   | 6.41841805e+02|  3.622e-11 |   |   20  |      5      |6.40117644e+02|  5.590e-11|
+|  3b  |     50 |    2400   | 7.35184862e+02|  1.057e-11 |   |   50  |    4.5      |7.16368752e+02|  3.735e-11|
+|  3b  |    100 |    2700   | 8.42046088e+02|  3.950e-11 |   |  100  |      5      |8.47433282e+02|  4.080e-11|
+> [!NOTE]
+> Relative errors above should be on the order of 1E-9 or lower.<br>The RMS of all relative errors (36) is 1.419e-09
+
+> [!NOTE]
+> The Region 3a, 3b validation comes from Table 5 & 12 of the 2014 "Revised Supplementary Release on Backward Equations for the functions T(p,h), v(p,h) and T(p,s), v(p,s) for Region 3" [IAPWS SR3-03(2014)](https://iapws.org/documents/release/Supp-Tv-ph-ps-3-2014)"
+
+> [!NOTE]
+> While [IAPWS SR3-03(2014)](https://iapws.org/documents/release/Supp-Tv-ph-ps-3-2014) provides direct reverse functions for v(p,h) and v(p,s) in region 3, these are not used in this implementation because [IAPWS R7-97(2012)] does not provide them for regions 1, 2, and 5.  Instead, the reverse functions T(p,h) and T(p,s) are used to determine T, which is then used to determine v from v(p,T) in all regions.  This provides a consistent approach for all regions.
+
+### Reverse Function p(h,s)
+***
+The Enthalpy-Entropy table below contains the published p(h,s) values for verification of computer programs from Table 3 (p.6) and Table 9 (p.10) of
+[IAPWS SR2-01(2014)](https://iapws.org/documents/release/Supp-PHS12-2014), as well as Table 5 (p.10) of [IAPWS SR4-04(2014)]https://iapws.org/documents/release/Supp-phs3-2014. The last three values are Tsat points from Table 29 of [IAPWS SR4-04(2014)]https://iapws.org/documents/release/Supp-phs3-2014.
+
+|Region|    h   |     s     |       P       |   error  |
+|:----:|:------:|:---------:|:-------------:|:--------:|
+|      | [kJ/kg]| [kJ/kg/K] |     [MPa]     |   [rel]  |
+|  1   |  0.001 |       0   | 9.80098061e-04| 1.918e-10|
+|  1   |     90 |       0   | 9.19295473e+01| 3.631e-11|
+|  1   |   1500 |     3.4   | 5.86829442e+01| 6.313e-12|
+| 2a   |   2800 |     6.5   | 1.37101277e+00| 1.468e-10|
+| 2a   |   2800 |     9.5   | 1.87974384e-03| 1.225e-10|
+| 2a   |   4100 |     9.5   | 1.02478900e-01| 4.457e-10|
+| 2b   |   2800 |       6   | 4.79391144e+00| 6.854e-12|
+| 2b   |   3600 |       6   | 8.39551921e+01| 5.738e-11|
+| 2b   |   3600 |       7   | 7.52716144e+00| 4.704e-11|
+| 2c   |   2800 |     5.1   | 9.43920206e+01| 2.232e-12|
+| 2c   |   2800 |     5.8   | 8.41457412e+00| 5.073e-12|
+| 2c   |   3400 |     5.8   | 8.37690388e+01| 8.322e-12|
+| 3a   |   1700 |     3.8   | 2.55570325e+01| 1.133e-10|
+| 3a   |   2000 |     4.2   | 4.54087347e+01| 4.960e-11|
+| 3a   |   2100 |     4.3   | 6.07812334e+01| 7.662e-11|
+| 3b   |   2600 |     5.1   | 3.43499926e+01| 6.694e-11|
+| 3b   |   2400 |     4.7   | 6.36392489e+01| 5.565e-11|
+| 3b   |   2700 |       5   | 8.83904328e+01| 1.360e-11|
+|------|--------|-----------|     T/[K]     |----------|
+|  4   |   1800 |     5.3   | 3.46847550e+02| 2.467e-11|
+|  4   |   2400 |       6   | 4.25137331e+02| 1.064e-10|
+|  4   |   2500 |     5.5   | 5.22557901e+02| 8.139e-11|
+
+> [!NOTE]
+> Relative errors above should be on the order of 1E-10 or lower.<br>The RMS of all relative errors (21) is 1.247e-10
+
 
 
 
