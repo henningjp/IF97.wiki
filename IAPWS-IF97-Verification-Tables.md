@@ -1,3 +1,4 @@
+# Baseline Verification
 The baseline tables below are printed for verification purposes.  Developers should compare the output from the top-level IF97.cpp program in this repository to these baseline results for any regressions.  Unless otherwise noted, tables are reproduced from the "Revised Release on the IAPWS Industrial Formulation 1997" [IAPWS R7-97(2012)](https://iapws.org/documents/release/IF97-Rev).  The tables below are broken up into three sections,
  - [**Forward Functions**](#forward-functions)
  - [**Reverse Functions**](#reverse-functions)
@@ -28,9 +29,9 @@ The baseline tables below are printed for verification purposes.  Developers sho
 
 ________________________________________________ RELATIVE ERROR ___________________________________________
 
-|  T  |    p    |      v       |       h      |        u     |      s       |      cp      |      w       |
-|:---:|:-------:|:------------:|:------------:|:------------:|:------------:|:------------:|:------------:|
-| [K] |  [MPa]  | [ relative error ] | [ relative error ] | [ relative error ] | [ relative error ] | [ relative error ] | [ relative error ] |
+|  T  |    p    |      v       |       h      |        u     |      s       |      cp      |      w     |
+|:---:|:-------:|:------------:|:------------:|:------------:|:------------:|:------------:|:----------:|
+| [K] |  [MPa]  |  [rel. err.] | [rel. err.]  |  [rel. err.] | [rel. err.]  | [rel. err.]  | [rel. err.]|
 | 300 |        3|  3.1263e-10  |  1.8589e-10  |  1.5688e-10  |  1.0263e-09  |  9.7478e-10  |  2.1951e-10|
 | 300 |       80|  2.2272e-11  |  1.4431e-09  |  1.9965e-09  |  1.0812e-09  |  8.8195e-11  |  1.9035e-09|
 | 500 |        3|  2.8096e-09  |  9.9663e-11  |  8.9605e-11  |  2.0078e-11  |  4.5346e-10  |  2.5000e-09|
@@ -179,7 +180,7 @@ The verification table below contain contains the published T(p,h) and T(p,s) va
 ### Reverse Function p(h,s)
 ***
 The Enthalpy-Entropy table below contains the published p(h,s) values for verification of computer programs from Table 3 (p.6) and Table 9 (p.10) of
-[IAPWS SR2-01(2014)](https://iapws.org/documents/release/Supp-PHS12-2014), as well as Table 5 (p.10) of [IAPWS SR4-04(2014)]https://iapws.org/documents/release/Supp-phs3-2014. The last three values are Tsat points from Table 29 of [IAPWS SR4-04(2014)]https://iapws.org/documents/release/Supp-phs3-2014.
+[IAPWS SR2-01(2014)](https://iapws.org/documents/release/Supp-PHS12-2014), as well as Table 5 (p.10) of [IAPWS SR4-04(2014)](https://iapws.org/documents/release/Supp-phs3-2014). The last three values are Tsat points from Table 29 of [IAPWS SR4-04(2014)](https://iapws.org/documents/release/Supp-phs3-2014).
 
 |Region|    h   |     s     |       P       |   error  |
 |:----:|:------:|:---------:|:-------------:|:--------:|
@@ -202,7 +203,7 @@ The Enthalpy-Entropy table below contains the published p(h,s) values for verifi
 | 3b   |   2600 |     5.1   | 3.43499926e+01| 6.694e-11|
 | 3b   |   2400 |     4.7   | 6.36392489e+01| 5.565e-11|
 | 3b   |   2700 |       5   | 8.83904328e+01| 1.360e-11|
-|------|--------|-----------|     T/[K]     |----------|
+|------|--------|-----------|    Tsat/[K]   |----------|
 |  4   |   1800 |     5.3   | 3.46847550e+02| 2.467e-11|
 |  4   |   2400 |       6   | 4.25137331e+02| 1.064e-10|
 |  4   |   2500 |     5.5   | 5.22557901e+02| 8.139e-11|
@@ -211,9 +212,152 @@ The Enthalpy-Entropy table below contains the published p(h,s) values for verifi
 > Relative errors above should be on the order of 1E-10 or lower.<br>The RMS of all relative errors (21) is 1.247e-10
 
 
-
-
 # Transport Functions
 These functions for viscosity, thermal conductivity, and surface tension are not part of the IAPWS IF97 Release and its supplement documents but are part of the **_General and Scientific Use_** releases.  They are simple algebraic implementations with specific instructions for **_Industrial Use_** using the IAPWS IF97 Release equations for their basic input properties at each state point with minimum error.
 
+### Water Viscosity Verification
+***
+Pressure and Temperature points based on the tabulated computer program verification values from [IAPWS R12-08](https://iapws.org/documents/release/viscosity), page 8, Table 4. Per guidance from IAPWS, the critical enhancement, mu2, is set to 1, resulting in slightly greater error in the lower portion of this table, very near
+the critical point.  This function is temperature and density based.  The density is determined from the IF97 formulation for the function
+visc_Tp(T,p).  However, the direct density function, visc_TRho(T,rho) is used for the verification table below.
 
+|     T   |     rho   |   Viscocity      |    error   |
+|:-------:|:---------:|:----------------:|:----------:|
+|    [K]  |  [kg/m³]  |      [μPa*s]     |    [rel]   |
+|   298.15|      998  |     889.735100   |   1.684e-10|
+|   298.15|     1200  |    1437.649467   |   2.168e-10|
+|   373.15|     1000  |     307.883622   |   1.109e-09|
+|   433.15|        1  |      14.538324   |   3.341e-08|
+|   433.15|     1000  |     217.685358   |   1.218e-09|
+|   873.15|        1  |      32.619287   |   7.977e-10|
+|   873.15|      100  |      35.802262   |   7.768e-09|
+|   873.15|      600  |      77.430195   |   2.935e-09|
+|  1173.15|        1  |      44.217245   |   1.097e-08|
+|  1173.15|      100  |      47.640433   |   1.702e-09|
+|  1173.15|      400  |      64.154608   |   2.364e-09|
+|_________|___________|__________________|____________|
+|   647.35|      122  |      25.520603   |   2.898e-06|
+|   647.35|      222  |      31.220475   |   3.737e-03|
+|   647.35|      272  |      35.031201   |   3.304e-02|
+|   647.35|      322  |      39.345550   |   8.417e-02|
+|   647.35|      372  |      44.072561   |   3.536e-02|
+|   647.35|      422  |      49.143199   |   5.928e-03|
+
+> [!NOTE]
+> Relative errors above should be on the order of 1E-8 or lower, except near the critical point, where they may be as high as 8.417E-2.  This is due to the critical enhancement, **_μ2_**, being set to **1**, per IAPWS guidance for industrial use.  RMS error for first eleven points is 1.095e-08 (should be 1.095e-8 or less). RMS error for last six points is 3.97% near the critical point.
+
+### Water Thermal Conductivity Verification
+***
+Pressure and Temperature points based on the tabulated computer program verification values from [IAPWS R15-11](https://iapws.org/documents/release/ThCond), page 13, Tables 7,8,9. Per guidance from IAPWS, all input properties are calculated using the standard IF97 forward functions and the dimensionless isothermal compressibility, zeta, is set to a simplified correlation, resulting in slightly greater error in the lower portion of this table, very near the critical point. 
+
+This function is temperature, pressure, and density based with density determined from the IF97 density function.
+
+|   T  |      P     |     rho   |   Thermal Conductivity    |      error |
+|:----:|:----------:|:---------:|:------------:|:----------:|
+|  [K] |    [mPa]   |   [kg/m³] |    [mW/m/K]  |      [rel] |
+|620.00|          20| 613.227777|   481.4851951|   2.084e-10|
+|620.00|          50| 699.226043|   545.0389397|   5.151e-10|
+|650.00|         0.3| 1.00452141|    52.2311024|   6.786e-10|
+|800.00|          50| 218.030012|   177.7099135|   2.626e-09|
+|647.35| 21.98406271|        222|   366.8794110|   2.820e-09|
+|647.35| 22.13216002|        322|  1241.8241478|   1.740e-09|
+|______|____________|___________|______________|____________|
+|647.35| 0.297422657|          1|     51.929893|   4.876e-09|
+|647.35| 19.45771946|        122|    130.893566|   2.239e-04|
+|647.35| 21.98406271|        222|    366.879408|   2.469e-03|
+|647.35| 22.11526557|        272|    696.543561|   8.103e-02|
+|647.35| 22.13216002|        322|   1241.824260|   1.399e-01|
+|647.35| 22.15298122|        372|    625.811973|   3.769e-02|
+|647.35| 22.33268694|        422|    448.675629|   4.631e-04|
+
+> [!NOTE]
+> Relative errors above should be on the order of 1E-9 or lower, except near the critical point, where they may be as high as 1.4E-1.  This is due to the critical enhancement being simplified, per IAPWS guidance for industrial use.  RMS error for first six points is 1.763e-09 (should be 1.763e-9 or less).
+RMS error for last seven points is 6.27% near the critical point.
+
+### Water Surface Tension Verification
+***
+Temperature points based on the tabulated computer program verification values from [IAPWS R1-76(2014)](https://iapws.org/documents/release/Surf-H2O), pages 4-5, Table 1.
+
+|   T   |        sigma   |   ----   error |
+|:-----:|:--------------:|:--------------:|
+|  [K]  |        [mN/m]  |          [rel] |
+|   0.01|           75.65|       8.291e-05|
+|      5|           74.94|       2.287e-05|
+|     10|           74.22|       1.207e-04|
+|     15|           73.49|       5.710e-05|
+|     20|           72.74|       5.306e-05|
+|     25|           71.97|       1.083e-04|
+|     30|           71.19|       5.831e-05|
+|     35|           70.40|       1.117e-04|
+|     40|           69.60|       9.071e-05|
+|     45|           68.78|       4.583e-05|
+|     50|           67.94|       2.047e-04|
+|     55|           67.10|       1.141e-04|
+|     60|           66.24|       2.623e-05|
+|     65|           65.37|       9.038e-05|
+|     70|           64.48|       1.670e-04|
+|     75|           63.58|       2.048e-04|
+|     80|           62.67|       1.140e-04|
+|     85|           61.75|       1.544e-04|
+|     90|           60.82|       6.522e-05|
+|     95|           59.87|       1.709e-04|
+|    100|           58.91|       1.380e-04|
+|    105|           57.94|       1.287e-04|
+|    110|           56.96|       1.404e-04|
+|    115|           55.97|       1.703e-04|
+|    120|           54.97|       3.348e-05|
+|    125|           53.96|       8.697e-05|
+|    130|           52.93|       1.484e-04|
+|    135|           51.90|       2.086e-05|
+|    140|           50.86|       8.123e-05|
+|    145|           49.80|       1.354e-04|
+|    150|           48.74|       1.776e-04|
+|    155|           47.67|       8.231e-06|
+|    160|           46.59|       2.295e-04|
+|    165|           45.50|       2.753e-04|
+|    170|           44.41|       1.393e-04|
+|    175|           43.30|       4.581e-05|
+|    180|           42.19|       5.573e-06|
+|    185|           41.07|       3.086e-05|
+|    190|           39.95|       1.146e-04|
+|    195|           38.81|       1.791e-04|
+|    200|           37.67|       1.456e-04|
+|    205|           36.53|       2.682e-04|
+|    210|           35.38|       5.508e-04|
+|    215|           34.23|       4.137e-04|
+|    220|           33.07|       7.063e-04|
+|    225|           31.90|       5.221e-04|
+|    230|           30.74|       7.662e-04|
+|    235|           29.57|       4.595e-04|
+|    240|           28.39|       2.186e-04|
+|    245|           27.22|       3.200e-05|
+|    250|           26.04|       2.686e-04|
+|    255|           24.87|       2.426e-04|
+|    260|           23.69|       1.220e-03|
+|    265|           22.51|       2.324e-03|
+|    270|           21.34|       2.197e-03|
+|    275|           20.16|       1.161e-03|
+|    280|           18.99|       3.323e-03|
+|    285|           17.83|       3.729e-03|
+|    290|           16.66|       3.878e-03|
+|    295|           15.51|       3.782e-03|
+|    300|           14.36|       4.169e-03|
+|    305|           13.22|       2.976e-03|
+|    310|           12.09|       4.049e-03|
+|    315|           10.97|       4.564e-03|
+|    320|            9.86|       5.541e-03|
+|    325|            8.77|       5.091e-03|
+|    330|            7.70|       5.561e-03|
+|    335|            6.65|       6.318e-03|
+|    340|            5.63|       6.347e-03|
+|    345|            4.63|       6.120e-03|
+|    350|            3.67|       6.978e-03|
+|    355|            2.74|       1.746e-03|
+|    360|            1.88|       6.782e-03|
+|    365|            1.08|       3.567e-02|
+|    370|            0.39|       1.373e-01|
+
+> [!NOTE]
+> Relative errors above should be on the order of 1E-3 or lower below 260 °C and on the order of 1E-2 or lower above 260 °C.<br>The RMS of all relative errors (75) is 1.655e-02
+
+[<**Top**>](#baseline-verification)
