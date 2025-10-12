@@ -26,7 +26,6 @@ The baseline tables below are printed for verification purposes.  Developers sho
 | 1500|       30|2.30761299e-02|5.16723514e+03|4.47495124e+03|7.72970133e+00|2.72724317e+00|9.28548002e+02|
 | 2000|       30|3.11385219e-02|6.57122604e+03|5.63707038e+03|8.53640523e+00|2.88569882e+00|1.06736948e+03|
 
-
 ________________________________________________ RELATIVE ERROR ___________________________________________
 
 |  T  |    p    |      v       |       h      |        u     |      s       |      cp      |      w     |
@@ -49,6 +48,8 @@ ________________________________________________ RELATIVE ERROR ________________
 
 > [!NOTE]
 >The values of v in region 3 in the above table (rows 6-8) are evaluated first using the supplemental backward equations for v(T,p) from IAPWS SR5-05(2016).  These values are then used as the initial values to iterate on the p(T,v) equation from IAPWS R7-97(2012).  IAPWS explains that the values        from v(T,p) could be used directly, but that they may be up to 1E-6 in error.  By iterating on p(T,v) using the v(T,p) values as initial estimates, the relative error is reduced to the order of 1E-8 and computation time is greatly reduced.
+
+[<**Top**>](#baseline-verification)
 
 ### Region 3 Verification Tables 5, 13 from IAPWS SR5-05(2016) - (Region 3 direct formulation for v(T,p))
 ***
@@ -124,6 +125,8 @@ ________________________________________________ RELATIVE ERROR ________________
         solution, IAPWS has provided a supplementary release with explicit equations for v as a function
         of T and P in region 3, dramatically speeding up these calculations.
 
+[<**Top**>](#baseline-verification)
+
 ### Region 4 - Saturation Curve Verification Values
 ***
 |               Table 35                |            Table 36                   |
@@ -144,12 +147,15 @@ ________________________________________________ RELATIVE ERROR ________________
 # Reverse Functions
 These reverse functions take inputs of pressure and enthalpy **_(p, h)_**, pressure and entropy **_(p, s)_**, or enthalpy and entropy **_(h, s)_** to define the state point.  These functions are commonly used in evaluating constant enthalpy or entropy steps in energy cycles (e.g. through expansions, compressors, turbines, etc.).
 
+[<**Top**>](#baseline-verification)
+
 ### Reverse Functions T(p,h) and T(p,s)
 ***
 The verification table below contain contains the published T(p,h) and T(p,s) values for verification of computer programs from Table 7 (p. 11) and Table 24 (p. 25) of [IAPWS R7-97(2012)](https://iapws.org/documents/release/IF97-Rev), as well as Table 5 (p. 8) of Reference [IAPWS SR3-03(2014)](https://iapws.org/documents/release/Supp-Tv-ph-ps-3-2014).
 
-|Region|  p/MPa | h/(kJ/kg) |        T/K    |  rel. err. | : | p/MPa | s/(kJ/kg/K) |       T/K    | rel. err. |
+|Region|    p   |    h      |       T       |  error     | : |   p   | s/(kJ/kg/K) |       T/K    |   error   |
 |:----:|:------:|:---------:|:-------------:|:----------:|:-:|:-----:|:-----------:|:------------:|:---------:|
+|      | [MPa]  | [kJ/kg]   |      [K]      | [rel.]     |   | [MPa]  | [kJ/kg/K]  |      [K]     |   [rel.]  |
 |   1  |      3 |     500   | 3.91798509e+02|  6.064e-10 |   |    3  |    0.5      |3.07842258e+02|  1.166e-09|
 |   1  |     80 |     500   | 3.78108626e+02|  3.190e-10 |   |   80  |    0.5      |3.09979785e+02|  5.853e-10|
 |   1  |     80 |    1500   | 6.11041229e+02|  6.590e-10 |   |   80  |      3      |5.65899909e+02|  4.268e-10|
@@ -176,6 +182,8 @@ The verification table below contain contains the published T(p,h) and T(p,s) va
 
 > [!NOTE]
 > While [IAPWS SR3-03(2014)](https://iapws.org/documents/release/Supp-Tv-ph-ps-3-2014) provides direct reverse functions for v(p,h) and v(p,s) in region 3, these are not used in this implementation because [IAPWS R7-97(2012)] does not provide them for regions 1, 2, and 5.  Instead, the reverse functions T(p,h) and T(p,s) are used to determine T, which is then used to determine v from v(p,T) in all regions.  This provides a consistent approach for all regions.
+
+[<**Top**>](#baseline-verification)
 
 ### Reverse Function p(h,s)
 ***
@@ -211,6 +219,7 @@ The Enthalpy-Entropy table below contains the published p(h,s) values for verifi
 > [!NOTE]
 > Relative errors above should be on the order of 1E-10 or lower.<br>The RMS of all relative errors (21) is 1.247e-10
 
+[<**Top**>](#baseline-verification)
 
 # Transport Functions
 These functions for viscosity, thermal conductivity, and surface tension are not part of the IAPWS IF97 Release and its supplement documents but are part of the **_General and Scientific Use_** releases.  They are simple algebraic implementations with specific instructions for **_Industrial Use_** using the IAPWS IF97 Release equations for their basic input properties at each state point with minimum error.
@@ -244,6 +253,8 @@ Pressure and Temperature points based on the tabulated computer program verifica
 > [!NOTE]
 > Relative errors above should be on the order of 1E-8 or lower, except near the critical point, where they may be as high as 8.417E-2.  This is due to the critical enhancement, **_μ2_**, being set to **1**, per IAPWS guidance for industrial use.  RMS error for first eleven points is 1.095e-08 (should be 1.095e-8 or less). RMS error for last six points is 3.97% near the critical point.
 
+[<**Top**>](#baseline-verification)
+
 ### Water Thermal Conductivity Verification
 ***
 Pressure and Temperature points based on the tabulated computer program verification values from [IAPWS R15-11](https://iapws.org/documents/release/ThCond), page 13, Tables 7,8,9. Per guidance from IAPWS, all input properties are calculated using the standard IF97 forward functions and the dimensionless isothermal compressibility, zeta, is set to a simplified correlation, resulting in slightly greater error in the lower portion of this table, very near the critical point. 
@@ -271,6 +282,8 @@ This function is temperature, pressure, and density based with density determine
 > [!NOTE]
 > Relative errors above should be on the order of 1E-9 or lower, except near the critical point, where they may be as high as 1.4E-1.  This is due to the critical enhancement being simplified, per IAPWS guidance for industrial use.  RMS error for first six points is 1.763e-09 (should be 1.763e-9 or less).
 RMS error for last seven points is 6.27% near the critical point.
+
+[<**Top**>](#baseline-verification)
 
 ### Water Surface Tension Verification
 ***
