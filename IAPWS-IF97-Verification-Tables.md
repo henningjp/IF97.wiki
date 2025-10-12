@@ -276,7 +276,7 @@ RMS error for last seven points is 6.27% near the critical point.
 ***
 Temperature points based on the tabulated computer program verification values from [IAPWS R1-76(2014)](https://iapws.org/documents/release/Surf-H2O), pages 4-5, Table 1.
 
-|   T   |        sigma   |   ----   error |
+|   T   |        sigma   |          error |
 |:-----:|:--------------:|:--------------:|
 |  [K]  |        [mN/m]  |          [rel] |
 |   0.01|           75.65|       8.291e-05|
@@ -356,6 +356,6 @@ Temperature points based on the tabulated computer program verification values f
 |    370|            0.39|       1.373e-01|
 
 > [!NOTE]
-> Relative errors above should be on the order of 1E-3 or lower below 260 °C and on the order of 1E-2 or lower above 260 °C.<br>The RMS of all relative errors (75) is 1.655e-02
+> Relative errors above should be on the order of 1E-3 or lower below 260 °C and<br>on the order of 1E-2 or lower above 260 °C.<br>The RMS of all relative errors (75) is 1.655e-02
 
 [<**Top**>](#baseline-verification)
