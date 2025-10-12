@@ -1,4 +1,4 @@
-![CoolProp Logo](https://github.com/henningjp/WikiImages/blob/master/CoolProp.png)
+![CoolProp Logo](https://github.com/henningjp/WikiImages/blob/master/CoolProp-IF97.png)
 # Welcome to the CoolProp/IF97 wiki!
 
 This is the CoolProp/IF97 main repository for active development. If you wish to contribute, please fork from this repository and make pull requests from your own fork. The purpose of these wiki pages is to provide guidance on contributing using git and GitHub and to help new contributors understand how the process works.
